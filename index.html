@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#05081c">
+<title>野球人生スロット｜同い年の高校球児4万1千人の1人になる</title>
+<meta name="description" content="確率は甘口仕様。小1から高3まで12回スロットを回して、あなたの野球人生を1分で。プロになれるのは20人に1人。">
+<meta property="og:title" content="野球人生スロット">
+<meta property="og:description" content="確率は甘口仕様。あなたは同い年の高校球児4万1千人の中で何位まで行けるか。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yakyu-slot.pages.dev/">
+<meta property="og:site_name" content="野球人生スロット">
+<meta property="og:image" content="https://yakyu-slot.pages.dev/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yakyu-slot.pages.dev/assets/og.jpg">
+<link rel="canonical" href="https://yakyu-slot.pages.dev/">
+<link rel="icon" type="image/png" href="assets/appicon.png">
+<link rel="apple-touch-icon" href="assets/appicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Noto+Serif+JP:wght@900&family=Rajdhani:wght@600;700&family=Shippori+Mincho:wght@700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>/* Xのアプリ内ブラウザかどうか(下に重なる操作バーの分を空けるため) */if(/Twitter for iP|TwitterAndroid/i.test(navigator.userAgent))document.documentElement.classList.add("in-x")</script>
+</head>
+<body>
+<div class="stage">
+  <main class="phone" id="phone">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="rays" aria-hidden="true"></div>
+
+    <!-- スロット画面 -->
+    <!-- はじめの画面 -->
+    <section class="scr scr-title is-on" id="scrTitle">
+      <div class="tt-top">
+        <p class="tt-lead">同い年の高校球児 41,000人</p>
+        <h1 class="tt-logo"><span class="w"><i class="w-s">野球人生<br>スロット</i><i class="w-f">野球人生<br>スロット</i></span></h1>
+        <p class="tt-sub">確率は甘口仕様。プロになれるのは20人に1人。</p>
+      </div>
+      <form class="tt-form" id="ttForm" autocomplete="off">
+        <label class="tt-field"><span>名前</span><input id="ttName" type="text" maxlength="8" placeholder="空欄ならランダムで名前が付きます" enterkeyhint="done" autocomplete="off"></label>
+        <div class="tt-field"><span>どちらで生きる？</span>
+          <div class="seg" id="ttRole"><button type="button" data-role="fielder" class="on">野手</button><button type="button" data-role="pitcher">投手</button></div>
+        </div>
+        <div class="tt-field" id="ttPosField"><span>守備位置</span>
+          <div class="chips" id="ttPos"></div>
+        </div>
+        <button class="btn-again tt-start" id="ttStart" type="submit"><b>はじめる</b><small id="ttLife">1回目の人生</small></button>
+      </form>
+      <div class="tt-foot"><button type="button" class="tt-link" data-sheet>確率と出典</button><span id="ttBest"></span></div>
+    </section>
+
+    <!-- スロット画面 -->
+    <section class="scr scr-slot" id="scrSlot">
+      <header class="hud">
+        <div class="hud-top">
+          <div class="year">
+            <span class="year-main" id="yearMain">小学1年</span>
+            <span class="year-team" id="yearTeam">少年野球チーム</span>
+          </div>
+          <div class="hud-right">
+            <span class="role" id="roleChip" data-kind="rookie">見習い</span>
+            <button class="snd" id="sndBtn" aria-label="音を切り替える"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="snd-on" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="snd-off" d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          </div>
+        </div>
+        <div class="rail" id="rail"></div>
+      </header>
+
+      <div class="cab" id="cab">
+        <div class="cab-rim" aria-hidden="true"></div>
+        <div class="marquee" id="marquee"><span id="marqueeText">タップして1年を回す</span></div>
+        <div class="reels" id="reels"></div>
+        <div class="payline" aria-hidden="true"></div>
+      </div>
+
+      <footer class="console">
+        <div class="total">
+          <span class="k">総合</span>
+          <b class="total-num"><span id="totalNum">0</span><i class="total-delta" id="totalDelta"></i></b>
+        </div>
+        <button class="spin" id="spinBtn" aria-label="回す">
+          <span class="spin-md"><svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="mdRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a78"/><stop offset=".42" stop-color="#e3261b"/><stop offset="1" stop-color="#8c0c11"/></linearGradient>
+              <linearGradient id="mdGroove" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c0c11"/><stop offset="1" stop-color="#ff7a5c"/></linearGradient>
+              <radialGradient id="mdFace" cx="36%" cy="26%" r="86%"><stop offset="0" stop-color="#ff8259"/><stop offset=".42" stop-color="#ea2a1d"/><stop offset="1" stop-color="#a50e13"/></radialGradient>
+              <linearGradient id="mdGold" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff8a1c"/><stop offset=".5" stop-color="#ffc93c"/><stop offset="1" stop-color="#fff3a8"/></linearGradient>
+              <radialGradient id="mdBall" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f3ede2"/><stop offset="1" stop-color="#d8cdbb"/></radialGradient>
+              <clipPath id="mdClip"><circle cx="100" cy="100" r="79"/></clipPath>
+            </defs>
+            <circle cx="100" cy="100" r="98" fill="#6a070c"/>
+            <circle cx="100" cy="100" r="95" fill="url(#mdRim)"/>
+            <circle cx="100" cy="100" r="85" fill="url(#mdGroove)"/>
+            <circle cx="100" cy="100" r="81" fill="#7d0a0f"/>
+            <circle cx="100" cy="100" r="79" fill="url(#mdFace)"/>
+            <g clip-path="url(#mdClip)">
+              <path d="M26 118 C 52 176, 150 172, 172 78" fill="none" stroke="#b31208" stroke-width="20" stroke-linecap="round" opacity=".55"/>
+              <path d="M28 112 C 54 168, 146 166, 168 82" fill="none" stroke="url(#mdGold)" stroke-width="13" stroke-linecap="round"/>
+              <path d="M30 108 C 56 160, 142 160, 164 86" fill="none" stroke="#fff8cf" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+              <path d="M150 72 L186 60 L176 98 Z" fill="url(#mdGold)" stroke="#b34a00" stroke-width="2" stroke-linejoin="round"/>
+              <ellipse cx="78" cy="52" rx="62" ry="34" fill="#fff" opacity=".2" transform="rotate(-24 78 52)"/>
+            </g>
+            <circle cx="104" cy="70" r="31" fill="#8a1410" opacity=".35" transform="translate(3 5)"/>
+            <circle cx="104" cy="70" r="30" fill="url(#mdBall)" stroke="#bfb29d" stroke-width="1.5"/>
+            <path d="M86 47 Q98 70 86 93" fill="none" stroke="#d3261f" stroke-width="2"/>
+            <path d="M86 47 Q98 70 86 93" fill="none" stroke="#d3261f" stroke-width="8" stroke-dasharray="1.8 4.6"/>
+            <path d="M122 47 Q110 70 122 93" fill="none" stroke="#d3261f" stroke-width="2"/>
+            <path d="M122 47 Q110 70 122 93" fill="none" stroke="#d3261f" stroke-width="8" stroke-dasharray="1.8 4.6"/>
+            <path d="M48 44 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" fill="#fff"/>
+            <path d="M160 122 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#fff" opacity=".9"/>
+            <text class="md-label" id="spinLabel" x="100" y="160" text-anchor="middle" fill="#fff" stroke="#5d070c" stroke-width="13" stroke-linejoin="round" paint-order="stroke">回す</text>
+            <text class="md-label" x="100" y="160" text-anchor="middle" fill="#fff" stroke="#b3120f" stroke-width="7" stroke-linejoin="round" paint-order="stroke" id="spinLabel2">回す</text>
+            <path d="M20 84 A82 82 0 0 1 84 21" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          </svg></span>
+          <svg class="md-shine" viewBox="0 0 200 200" aria-hidden="true"><path d="M22 74 A82 82 0 0 1 92 19" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+        </button>
+        <div class="total-rank" id="totalRank"></div>
+        <span id="spinSub" hidden></span>
+      </footer>
+    </section>
+
+    <!-- 分かれ道 -->
+    <section class="scr scr-fork" id="scrFork">
+      <div class="fork-head">
+        <div class="fork-stage" id="forkStage">高校進学</div>
+        <div class="fork-ov">総合 <b id="forkOv">51</b></div>
+      </div>
+      <div class="fork-call">
+        <div class="fork-burst" aria-hidden="true"></div>
+        <img class="fork-scout" src="assets/scout.webp" alt="">
+        <div class="fork-copy">
+          <p class="fork-kicker" id="forkKicker">同学年の上位12%</p>
+          <h2 class="fork-title" id="forkTitle">強豪私立から<br>スカウトが来た</h2>
+          <p class="fork-say" id="forkSay">「うちで、甲子園を<br>目指さないか」</p>
+        </div>
+      </div>
+      <div class="fork-cards">
+        <button class="fcard fcard-elite" data-pick="elite">
+          <span class="fcard-img" id="forkImgA"></span>
+          <span class="fcard-body">
+            <span class="fcard-name" id="forkNameA">強豪私立</span>
+            <span class="fcard-row"><em>伸び</em><span class="pips pips-hot"><i></i><i></i><i></i><i></i><i></i></span></span>
+            <span class="fcard-note">金と虹が出やすい</span>
+            <span class="fcard-row"><em>スタメン</em><span class="heads" data-n="5"><i class="on"></i><i></i><i></i><i></i><i></i></span></span>
+            <span class="fcard-note">5人に1人</span>
+          </span>
+          <span class="fcard-stamp">入部</span>
+        </button>
+        <button class="fcard fcard-public" data-pick="public">
+          <span class="fcard-img" id="forkImgB"></span>
+          <span class="fcard-body">
+            <span class="fcard-name" id="forkNameB">地元の公立</span>
+            <span class="fcard-row"><em>伸び</em><span class="pips"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span></span>
+            <span class="fcard-note">伸びはふつう</span>
+            <span class="fcard-row"><em>スタメン</em><span class="heads" data-n="2"><i class="on"></i><i></i></span></span>
+            <span class="fcard-note">2人に1人</span>
+          </span>
+          <span class="fcard-stamp">入部</span>
+        </button>
+      </div>
+      <p class="fork-foot">どちらを選んでも、プロへの道はある</p>
+      <button class="btn-again fork-btn" id="forkBtn" type="button" disabled><b id="forkBtnLabel">どちらかを選んでください</b></button>
+    </section>
+
+    <!-- 結果カード -->
+    <section class="scr scr-result" id="scrResult">
+      <div class="res-scroll">
+        <div class="card-wrap">
+          <article class="card" id="card" data-tier="sr">
+            <div class="card-art" id="cardArt"></div>
+            <div class="card-shade"></div>
+            <div class="card-holo" aria-hidden="true"></div>
+            <div class="card-in">
+              <div class="card-top">
+                <span class="card-logo">野球人生スロット</span>
+                <span class="card-life" id="cardLife">3回目の人生</span>
+              </div>
+              <div class="card-hero">
+                <div class="card-hero-l">
+                  <img class="card-emblem" src="assets/emblem.webp" alt="">
+                  <h2 class="card-title" id="cardTitle">公立の星</h2>
+                  <p class="card-name"><span id="cardName">山田 太郎</span><span id="cardPos">遊撃手</span></p>
+                </div>
+              </div>
+              <div class="card-score">
+                <div class="cs"><span>総合</span><b id="cardOv">58</b></div>
+                <div class="cs cs-rank"><span>同学年 41,000人中</span><b><em id="cardRank">812</em><small>位</small></b></div>
+              </div>
+              <div class="card-mid">
+                <svg class="radar" id="radar" viewBox="0 0 200 200" aria-hidden="true"></svg>
+                <ul class="card-abil" id="cardAbil"></ul>
+              </div>
+              <ol class="card-hist" id="cardHist"></ol>
+              <div class="card-stat" id="cardStat"></div>
+              <div class="card-foot">
+                <div class="card-set"><span>素質</span><span class="setpips" id="setPips"></span><b id="setNum">設定4</b></div>
+                <div class="card-meta" id="cardMeta">晩成 / 同学年 812位</div>
+              </div>
+            </div>
+            <div class="card-frame" aria-hidden="true"></div>
+          </article>
+        </div>
+<p class="after" id="afterLine" hidden></p>
+                <a class="cta" id="cta" href="https://apps.apple.com/app/id6809578554" target="_blank" rel="noopener">
+          <span class="cta-stripes" aria-hidden="true"></span>
+          <span class="cta-flare cta-flare-t" aria-hidden="true"></span><span class="cta-flare cta-flare-b" aria-hidden="true"></span>
+          <img src="assets/appicon.png" alt="">
+          <span class="cta-div" aria-hidden="true"></span>
+          <span class="cta-t">
+            <small id="ctaLead">もっと本格的にシミュレーションしたいなら</small>
+            <b id="ctaMain">マイキャリをダウンロード</b>
+            <span class="cta-free"><em id="ctaPill">無料</em><span id="ctaSub">App Store</span></span>
+          </span>
+          <svg class="cta-go" viewBox="4 0 18 24" aria-hidden="true"><path d="M8 3l9 9-9 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="cta-note" id="ctaNote" hidden>※ マイキャリは iPhone のアプリです</p>
+        <div class="res-actions">
+          <button class="btn" id="shareBtn"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M3 3h5.6l4.2 5.7L17.7 3H21l-6.6 7.6L22 21h-5.6l-4.6-6.2L6.4 21H3l7.2-8.3L3 3z"/></svg>でシェア</button>
+          <button class="btn" id="saveBtn">画像を保存</button>
+        </div>
+        <button class="btn-again" id="againBtn"><b>もう1回</b><small id="againSub">4回目の人生へ</small></button>
+        <div class="res-foot"><button type="button" class="tt-link" data-sheet>確率と出典</button></div>
+      </div>
+    </section>
+
+    <!-- 大会・背番号発表 -->
+    <section class="scr scr-cup" id="scrCup">
+      <header class="cup-head"><span id="cupStage">小学6年</span><h2 id="cupTitle">最後の大会</h2><span id="cupTeam">少年野球チーム</span></header>
+      <div class="num" id="numBox"><p>背番号</p><b id="numVal">?</b><span id="numLabel"></span></div>
+      <ol class="ladder" id="ladder"></ol>
+      <div class="cup-result" id="cupResult"><b id="cupLabel"></b><small id="cupLine"></small></div>
+      <button class="btn-again cup-btn" id="cupBtn"><b>次へ</b></button>
+    </section>
+
+    <!-- 進路・ドラフト -->
+    <section class="scr scr-path" id="scrPath">
+      <p class="path-k" id="pathK">進路</p>
+      <div class="path-body" id="pathBody"></div>
+      <button class="btn-again path-btn" id="pathBtn"><b>次へ</b></button>
+    </section>
+
+    <!-- プロ編 -->
+    <section class="scr scr-pro" id="scrPro">
+      <header class="pro-head"><span id="proTeam"></span><b id="proYear">1年目</b><span id="proAge"></span></header>
+      <ol class="pro-list" id="proList"></ol>
+      <div class="pro-total" id="proTotal"></div>
+      <button class="btn-again pro-btn" id="proBtn"><b>結果を見る</b></button>
+    </section>
+
+    <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+    <div class="ov" id="ov" aria-hidden="true">
+      <div class="ov-flash" id="ovFlash"></div>
+      <div class="ov-edge" id="ovEdge"></div>
+      <div class="ov-cut" id="ovCut"><i class="ov-cut-bg"></i><img src="assets/coach.webp" alt=""><p id="ovCutText">変わったな</p></div>
+      <div class="ov-word" id="ovWord"><span class="w"><i class="w-o"></i><i class="w-s"></i><i class="w-f"></i></span><small id="ovWordSub"></small></div>
+      <div class="ov-black" id="ovBlack"></div>
+      <div class="ov-crt" id="ovCrt"><i></i></div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="sheet" id="sheet" hidden>
+      <div class="sheet-in">
+        <header><h2>確率と出典</h2><button type="button" id="sheetClose" aria-label="閉じる">閉じる</button></header>
+        <div class="sheet-body" id="sheetBody"></div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="demo" id="demo">
+    <button class="demo-toggle" id="demoToggle">見本メニュー</button>
+    <div class="demo-body">
+      <h1>野球人生スロット　確認用メニュー</h1>
+      <p class="demo-note">アドレスの最後に ?demo を付けたときだけ出ます。めったに出ない演出や人生を呼び出せます。</p>
+      <h2>画面</h2>
+      <div class="demo-row">
+        <button data-go="slot">スロット</button>
+        <button data-go="fork-jh">分かれ道 中学</button>
+        <button data-go="fork-hs">分かれ道 高校</button>
+        <button data-go="result">結果カード</button>
+      </div>
+      <h2>次の1回の当たり</h2>
+      <div class="demo-row">
+        <button data-force="2" class="d-t2">青</button>
+        <button data-force="3" class="d-t3">緑</button>
+        <button data-force="4" class="d-t4">赤</button>
+        <button data-force="5" class="d-t5">金</button>
+        <button data-force="6" class="d-t6">虹</button>
+      </div>
+      <div class="demo-row">
+        <button data-force="rush">成長期RUSH</button>
+        <button data-force="bloom">全開花</button>
+        <button data-force="freeze">フリーズ</button>
+        <button data-force="revive">+0から復活</button>
+      </div>
+      <h2>めったに出ない人生</h2>
+      <div class="demo-row">
+        <button data-find="pro">プロ入り</button>
+        <button data-find="ur">プロで大活躍</button>
+        <button data-find="koshien">甲子園に出る</button>
+      </div>
+      <p class="demo-note" style="margin:0 0 8px">押すと最初から始まります。最後まで回すとその結果になります(分かれ道は自動で地元を選びます)。</p>
+      <h2>音の聞き比べ</h2>
+      <p class="demo-note" style="margin:0 0 8px">押すと鳴り、その音がゲームでも使われます。</p>
+      <div class="aud" id="aud"></div>
+      <h2>カードの枠</h2>
+      <div class="demo-row">
+        <button data-tier="n">灰</button>
+        <button data-tier="r">青</button>
+        <button data-tier="sr">金</button>
+        <button data-tier="ssr">虹</button>
+        <button data-tier="ur">黒虹</button>
+      </div>
+      <h2>その他</h2>
+      <div class="demo-row">
+        <button data-role="fielder">野手</button>
+        <button data-role="pitcher">投手</button>
+        <button data-go="restart">最初から</button>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
