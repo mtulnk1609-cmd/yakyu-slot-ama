@@ -20,7 +20,7 @@ export const POS = ["捕手", "一塁手", "二塁手", "三塁手", "遊撃手"
 export const TEAMS = ["北海道ウォリアーズ", "東北クロウズ", "東京タイタンズ", "神奈川ベイコメッツ", "愛知ワイバーンズ", "大阪チーターズ", "千葉セイラーズ", "埼玉パンサーズ", "東京カモメーズ", "大阪バイソンズ", "瀬戸内シャークス", "博多イエローズ"];
 
 const BASE = [6.712, 35.011, 28.99, 16.715, 7.986, 3.372, 0.739], LO = [0, 1, 3, 5, 7, 10, 15], HI = [0, 2, 4, 6, 9, 13, 20];
-const TAL_P = [0.153061, 0.183673, 0.153061, 0.079592, 0.030612, 0.4], TAL_M = [0.80, 0.91, 1.0, 1.10, 1.22, 1.36];
+const TAL_P = [0.102041, 0.122449, 0.102041, 0.053061, 0.020408, 0.6], TAL_M = [0.80, 0.91, 1.0, 1.10, 1.22, 1.36];
 const STAGE = [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 1.15, 1.15, 1.15, 1.05, 1.05, 1.05];
 const TYPE_P = [0.25, 0.5, 0.25];
 const RUSH_IN = [
@@ -383,7 +383,7 @@ export function tournament(L, stage) {
   let label = D.win, wins = 0;
   for (let r = 0; r < all.length; r++) {
     const nat = r >= D.local.length, opp = nat ? T.n0 + T.nstep * (r - D.local.length) : T.o0 + T.step * r;
-    const win = L.rng() < sigm(theta - opp);
+    const win = L.rng() < Math.min(0.99, sigm(theta - opp) * 1.15);
     rounds.push({ name: all[r], win });
     if (!win) { label = (nat ? D.nat[r - D.local.length] : D.local[r])[1]; break; }
     wins++;
