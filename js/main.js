@@ -532,10 +532,10 @@ function openSheet() {
     <p>このゲームは、高校で硬式野球を3年の夏まで続けた同学年 約41,000人の1人になり、小1から高3まで12回スロットを回します。操作で結果は変わりません。確率は下の数字に合わせてあります。</p>
     <h3>スロットの色と伸び</h3>
     <table><tr><th>色</th><th class="r">伸び</th><th class="r">基本の出やすさ</th></tr>
-      <tr><td>${sw("#5a6687")}灰</td><td class="r">0</td><td class="r">10%</td></tr><tr><td>${sw("#e6ecfb")}白</td><td class="r">+1〜2</td><td class="r">42%</td></tr>
-      <tr><td>${sw("#39aaff")}青</td><td class="r">+3〜4</td><td class="r">28%</td></tr><tr><td>${sw("#2fdc80")}緑</td><td class="r">+5〜6</td><td class="r">13%</td></tr>
-      <tr><td>${sw("#ff3b52")}赤</td><td class="r">+7〜9</td><td class="r">5%</td></tr><tr><td>${sw("#ffc93c")}金</td><td class="r">+10〜13</td><td class="r">1.7%</td></tr>
-      <tr><td>${sw("linear-gradient(90deg,#ff3d6e,#ffe14a,#3dc8ff)")}虹</td><td class="r">+15〜20</td><td class="r">0.3%</td></tr></table>
+      <tr><td>${sw("#5a6687")}灰</td><td class="r">0</td><td class="r">6.7%</td></tr><tr><td>${sw("#e6ecfb")}白</td><td class="r">+1〜2</td><td class="r">35%</td></tr>
+      <tr><td>${sw("#39aaff")}青</td><td class="r">+3〜4</td><td class="r">29%</td></tr><tr><td>${sw("#2fdc80")}緑</td><td class="r">+5〜6</td><td class="r">17%</td></tr>
+      <tr><td>${sw("#ff3b52")}赤</td><td class="r">+7〜9</td><td class="r">8%</td></tr><tr><td>${sw("#ffc93c")}金</td><td class="r">+10〜13</td><td class="r">3.4%</td></tr>
+      <tr><td>${sw("linear-gradient(90deg,#ff3d6e,#ffe14a,#3dc8ff)")}虹</td><td class="r">+15〜20</td><td class="r">0.74%</td></tr></table>
     <p>素質(設定1〜6)・成長期RUSH・進んだ学校・得意と苦手で、上の色ほど出やすくなったり出にくくなったりします。素質は結果のカードで分かります。</p>
     <table><tr><th>素質</th><th class="r">割合</th></tr><tr><td>設定1</td><td class="r">25%</td></tr><tr><td>設定2</td><td class="r">30%</td></tr><tr><td>設定3</td><td class="r">25%</td></tr><tr><td>設定4</td><td class="r">13%</td></tr><tr><td>設定5</td><td class="r">5%</td></tr><tr><td>設定6</td><td class="r">2%</td></tr></table>
     <h3>このゲームで起きる割合(100万人以上を回して確かめた値)</h3>
