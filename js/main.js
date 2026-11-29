@@ -537,7 +537,7 @@ function openSheet() {
       <tr><td>${sw("#ff3b52")}赤</td><td class="r">+7〜9</td><td class="r">8%</td></tr><tr><td>${sw("#ffc93c")}金</td><td class="r">+10〜13</td><td class="r">3.4%</td></tr>
       <tr><td>${sw("linear-gradient(90deg,#ff3d6e,#ffe14a,#3dc8ff)")}虹</td><td class="r">+15〜20</td><td class="r">0.74%</td></tr></table>
     <p>素質(設定1〜6)・成長期RUSH・進んだ学校・得意と苦手で、上の色ほど出やすくなったり出にくくなったりします。素質は結果のカードで分かります。</p>
-    <table><tr><th>素質</th><th class="r">割合</th></tr><tr><td>設定1</td><td class="r">25%</td></tr><tr><td>設定2</td><td class="r">30%</td></tr><tr><td>設定3</td><td class="r">25%</td></tr><tr><td>設定4</td><td class="r">13%</td></tr><tr><td>設定5</td><td class="r">5%</td></tr><tr><td>設定6</td><td class="r">2%</td></tr></table>
+    <table><tr><th>素質</th><th class="r">割合</th></tr><tr><td>設定1</td><td class="r">15.3%</td></tr><tr><td>設定2</td><td class="r">18.4%</td></tr><tr><td>設定3</td><td class="r">15.3%</td></tr><tr><td>設定4</td><td class="r">8%</td></tr><tr><td>設定5</td><td class="r">3.1%</td></tr><tr><td>設定6</td><td class="r">40%</td></tr></table>
     <h3>このゲームで起きる割合(100万人以上を回して確かめた値)</h3>
     <table><tr><th>できごと</th><th class="r">割合</th></tr>
       <tr><td>プロ入り(育成を含む)</td><td class="r">${pc(C.pro)}</td></tr><tr><td>　高校から</td><td class="r">${pc(C.proHS, 3)}</td></tr><tr><td>　大学から</td><td class="r">${pc(C.proCollege, 3)}</td></tr><tr><td>　社会人・独立リーグから</td><td class="r">${pc(C.proCorp, 3)}</td></tr>
