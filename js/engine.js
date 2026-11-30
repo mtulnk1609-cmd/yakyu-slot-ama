@@ -20,7 +20,7 @@ export const POS = ["捕手", "一塁手", "二塁手", "三塁手", "遊撃手"
 export const TEAMS = ["北海道ウォリアーズ", "東北クロウズ", "東京タイタンズ", "神奈川ベイコメッツ", "愛知ワイバーンズ", "大阪チーターズ", "千葉セイラーズ", "埼玉パンサーズ", "東京カモメーズ", "大阪バイソンズ", "瀬戸内シャークス", "博多イエローズ"];
 
 const BASE = [6.712, 35.011, 28.99, 16.715, 7.986, 3.372, 0.739], LO = [0, 1, 3, 5, 7, 10, 15], HI = [0, 2, 4, 6, 9, 13, 20];
-const TAL_P = [0.102041, 0.122449, 0.102041, 0.053061, 0.020408, 0.6], TAL_M = [0.80, 0.91, 1.0, 1.10, 1.22, 1.36];
+const TAL_P = [0.076531, 0.091837, 0.076531, 0.039796, 0.015306, 0.7], TAL_M = [0.80, 0.91, 1.0, 1.10, 1.22, 1.36];
 const STAGE = [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 1.15, 1.15, 1.15, 1.05, 1.05, 1.05];
 const TYPE_P = [0.25, 0.5, 0.25];
 const RUSH_IN = [
@@ -520,14 +520,16 @@ function proStats(L, share, regular, inMLB, e) {
     const games = regular ? Math.min(143, Math.round(143 * (0.84 + 0.16 * L.rng()))) : Math.max(1, Math.round(share * 115));
     const pa = games * (regular ? 4.15 : 1.4 + 1.8 * share), ab = Math.round(pa * 0.885);
     const avg = clamp(.250 + (v.contact - off - ref) * P.avgK + gauss(L) * P.avgSd * steady, .120, .380);
-    const h = Math.round(ab * avg), hrFloor = 0.002 + 0.004 * clamp((v.power - off - 30) / 60, 0, 1),   // 非力な打者でも年に1〜2本は出る(14年で0本のような並びを避ける)
+    let h = Math.round(ab * avg), hrFloor = 0.002 + 0.004 * clamp((v.power - off - 30) / 60, 0, 1),   // 非力な打者でも年に1〜2本は出る(14年で0本のような並びを避ける)
       hr = Math.min(h, Math.round(ab * Math.min(P.hrCap, Math.max(hrFloor, P.hr0 * Math.pow(2, (v.power - off - P.refPow) / P.hrDiv))) * (0.75 + 0.5 * L.rng())));
-    const rbi = Math.max(hr, Math.round(hr * 1.6 + (h - hr) * 0.3 + gauss(L) * 4));
-    const sb = Math.round(games * Math.min(P.sbCap, P.sb0 * Math.pow(2, (v.speed - off - P.refPow) / P.sbDiv)) * (0.5 + L.rng()));
+    let rbi = Math.max(hr, Math.round(hr * 1.6 + (h - hr) * 0.3 + gauss(L) * 4));
+    let sb = Math.round(games * Math.min(P.sbCap, P.sb0 * Math.pow(2, (v.speed - off - P.refPow) / P.sbDiv)) * (0.5 + L.rng()));
+    h = Math.min(ab, Math.round(h * 1.15)); hr = Math.min(h, Math.round(hr * 1.15)); rbi = Math.max(hr, Math.round(rbi * 1.15)); sb = Math.round(sb * 1.15);
     return { games, ab, h, hr, rbi, sb, pa, line: `${pre}打率${fmtAvg(ab ? h / ab : 0)} ${hr}本 ${rbi}打点` + (sb >= 20 ? ` ${sb}盗塁` : "") };
   }
   const q = 0.35 * v.velocity + 0.30 * v.control + 0.35 * v.breaking - off;
-  const era = clamp(3.50 - ((q * 0.85 + v.mental * 0.15) - ref) * P.eraK + gauss(L) * 0.55 * steady, 0.6, 9.9);
+  let era = clamp(3.50 - ((q * 0.85 + v.mental * 0.15) - ref) * P.eraK + gauss(L) * 0.55 * steady, 0.6, 9.9);
+  era = Math.round(era / 1.15 * 100) / 100;
   const starter = v.stamina >= (v.velocity + v.control + v.breaking) / 3 - P.staGap;
   let games, ip, w, l, sv = 0, line;
   if (starter) {
@@ -544,7 +546,8 @@ function proStats(L, share, regular, inMLB, e) {
     w = Math.round(games * (0.03 + 0.06 * L.rng())); l = Math.round(games * (0.03 + 0.05 * L.rng()));
     line = `${pre}${games}試合 ${w}勝${l}敗${sv ? sv + "S" : ""} 防御率${era.toFixed(2)}`;
   }
-  const so = Math.round(ip * clamp(P.so0 + ((v.velocity + v.breaking) / 2 - off - ref) * 0.14, 2.5, 13.8) / 9);
+  w = Math.round(w * 1.15); sv = Math.round(sv * 1.15);
+  const so = Math.round(ip * 1.15 * clamp(P.so0 + ((v.velocity + v.breaking) / 2 - off - ref) * 0.14, 2.5, 13.8) / 9);
   return { games, ip, er: era * ip / 9, era, w, l, sv, so, starter, line };
 }
 function farmLine(L, ikusei, inMLB) {
